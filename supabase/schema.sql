@@ -45,3 +45,10 @@ create policy "自分の物件のみ更新可能"
 create policy "自分の物件のみ削除可能"
   on properties for delete
   using (auth.uid() = user_id);
+
+-- ---------------------------------------------
+-- ロールへの権限付与
+-- SQL Editor でテーブルを作成した場合は明示的に grant が必要
+-- RLS ポリシーが行レベルの絞り込みを行い、grant はテーブルへのアクセス自体を許可する
+-- ---------------------------------------------
+grant select, insert, update, delete on table properties to authenticated;
