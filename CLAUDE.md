@@ -48,20 +48,56 @@ refactor: 物件カードコンポーネントを分割
 
 ---
 
+## 技術スタック
+
+| カテゴリ | 採用技術 |
+|---|---|
+| フロントエンド | React 18 + Vite 6 |
+| 認証・DB | Supabase |
+| ルーティング | React Router v6 |
+
+---
+
 ## 開発コマンド
 
-※ フレームワーク確定後に追記する。
-
 ```bash
-# 例（Next.js の場合）
-npm run dev      # 開発サーバー起動
-npm run build    # ビルド
-npm run test     # テスト実行
-npm run lint     # Lint
+npm run dev      # 開発サーバー起動（http://localhost:5173）
+npm run build    # プロダクションビルド
+npm run preview  # ビルド結果をローカルでプレビュー
 ```
+
+---
+
+## 環境変数
+
+`.env` ファイルを作成し、以下の変数を設定する（`.env.example` を参照）。
+
+```
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+`.env` は `.gitignore` に含まれているためコミットしないこと。
 
 ---
 
 ## ディレクトリ構成
 
-※ 実装開始後に追記する。
+```
+realestate-app/
+├── src/
+│   ├── components/
+│   │   ├── PrivateRoute.jsx   # 認証ガード
+│   │   └── PropertyCard.jsx   # 物件カード
+│   ├── pages/
+│   │   ├── LoginPage.jsx      # ログイン画面
+│   │   ├── RegisterPage.jsx   # 会員登録画面
+│   │   └── PropertiesPage.jsx # 物件一覧画面
+│   ├── App.jsx                # ルーティング定義
+│   ├── main.jsx               # エントリーポイント
+│   ├── supabaseClient.js      # Supabaseクライアント初期化
+│   └── index.css              # グローバルスタイル
+├── .env                       # 環境変数（gitignore済み）
+├── .env.example               # 環境変数のテンプレート
+└── index.html
+```
